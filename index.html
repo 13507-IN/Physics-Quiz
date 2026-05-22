@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhyzLab | Premium Interactive Physics Quiz & FBD Visualizer</title>
+    <meta name="description" content="Master Newtonian mechanics with PhyzLab. Solve competitive physics questions with dynamic, interactive vector diagrams, live simulations, and step-by-step derivations.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="glass-bg"></div>
+    
+    <!-- Application Wrapper -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h1>Phyz<span>Lab</span></h1>
+            </div>
+            
+            <!-- Progress Section -->
+            <div class="progress-card">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="80" height="80">
+                        <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="6" fill="transparent" r="32" cx="40" cy="40"/>
+                        <circle class="progress-ring-bar" id="progress-bar" stroke="url(#progress-gradient)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" fill="transparent" r="32" cx="40" cy="40"/>
+                        <defs>
+                            <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#3b82f6" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-text" id="progress-percent">0%</div>
+                </div>
+                <div class="progress-info">
+                    <h3>Score Tracker</h3>
+                    <p id="score-text">0 / 6 Mastered</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu">
+                <div class="nav-title">Mechanics Module</div>
+                <ul class="question-list" id="question-list">
+                    <!-- Dynamic Question Items injected by JS -->
+                </ul>
+            </nav>
+
+            <!-- Sidebar Footer / Theme Toggle -->
+            <div class="sidebar-footer">
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <span id="theme-label">Light Theme</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="app-header">
+                <div class="breadcrumb">
+                    <span class="module-tag">Newton's Laws of Motion</span>
+                    <span class="separator">/</span>
+                    <span class="q-tag" id="header-q-title">Question 1</span>
+                </div>
+                <div class="header-badges">
+                    <span class="badge exam-badge" id="exam-tag">NEET 2013</span>
+                    <span class="badge difficulty-badge" id="difficulty-tag">Medium</span>
+                </div>
+            </header>
+
+            <!-- Grid Layout: Visualizer on Left/Top, Question/Options on Right/Bottom -->
+            <div class="content-grid">
+                
+                <!-- Left Column: SVG Visualizer & Simulation Parameters -->
+                <section class="visualizer-card glass-panel" aria-label="Physics Visualizer Sandbox">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <div class="dot-active animate-pulse"></div>
+                            <h2>Live Vector Visualizer</h2>
+                        </div>
+                        <div class="fbd-toggle-container">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="fbd-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                            <span class="fbd-toggle-label">Show FBD Vectors</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic SVG Viewport -->
+                    <div class="svg-viewport-wrapper">
+                        <div class="svg-viewport" id="canvas-container">
+                            <!-- SVGs dynamically injected depending on active question -->
+                        </div>
+                        <div class="simulation-overlay-controls">
+                            <button class="sim-btn" id="btn-play-pause" aria-label="Play Simulation">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="play-icon">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" class="pause-icon hidden">
+                                    <rect x="6" y="4" width="4" height="16"></rect>
+                                    <rect x="14" y="4" width="4" height="16"></rect>
+                                </svg>
+                                <span>Animate</span>
+                            </button>
+                            <button class="sim-btn" id="btn-reset" aria-label="Reset Simulation">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                                </svg>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sandbox Controllers -->
+                    <div class="controls-panel">
+                        <div class="controls-title">Sandbox Parameters</div>
+                        <div class="sliders-grid" id="sliders-container">
+                            <!-- Dynamic Sliders injected by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Column: Quiz Question and Answers -->
+                <section class="quiz-card glass-panel" aria-label="Question Board">
+                    <div class="question-container">
+                        <div class="q-number-indicator" id="q-number-badge">Q49</div>
+                        <p class="question-text" id="question-body">
+                            <!-- Question body injected by JS -->
+                        </p>
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="options-grid" id="options-container" role="radiogroup" aria-label="Selectable Answers">
+                        <!-- Dynamic Options injected by JS -->
+                    </div>
+
+                    <!-- Action Drawer (Submit / Feedback) -->
+                    <div class="action-drawer" id="feedback-drawer">
+                        <!-- Instantly shows customized response, then unveils explain button -->
+                        <div class="feedback-banner hidden" id="feedback-banner">
+                            <div class="feedback-icon" id="feedback-icon-placeholder"></div>
+                            <div class="feedback-message">
+                                <h4 id="feedback-title">Perfectly Solved!</h4>
+                                <p id="feedback-desc">You've successfully answered the mechanics problem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+            </div>
+
+            <!-- Full Width Explainer & Equations Drawer -->
+            <section class="explanation-card glass-panel hidden" id="explanation-drawer" aria-label="Mathematical Solver Breakdown">
+                <div class="panel-header border-b">
+                    <div class="panel-title-group">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="#10b981" stroke-width="2.5" fill="none">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <h2>Interactive Derivation Solver</h2>
+                    </div>
+                    <span class="formula-tag">Work-Energy Method</span>
+                </div>
+                <div class="explanation-content" id="explanation-content-area">
+                    <!-- Fully styled mathematical derivations injected by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Main JavaScript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
